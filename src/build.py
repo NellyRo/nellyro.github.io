@@ -38,7 +38,7 @@ SKILLS = [
     ("Pharmacovigilance",
      "FAERS case processing, disproportionality analysis (PRR, ROR, BCPNN, EBGM), signal evaluation."),
     ("Health data standards",
-     "OMOP CDM, HL7 FHIR R4, ICD-10, SNOMED CT, RxNorm, LOINC, MedDRA."),
+     "OMOP CDM, HL7 FHIR R4, ICD-10, SNOMED CT, RxNorm, MedDRA."),
     ("Machine learning & clinical NLP",
      "scikit-learn, LightGBM, transformers (Bio_ClinicalBERT), NER, semantic retrieval with FAISS."),
     ("Surveillance & spatial epidemiology",
@@ -60,11 +60,11 @@ ABOUT_PARAGRAPHS = [
     "data, causal inference on electronic health records in the OMOP Common Data Model, drug safety "
     "signal detection in FDA adverse-event reports, clinical NLP on HL7 FHIR records, clinical trial "
     "matching, Bayesian disease mapping and outbreak surveillance for Nigeria.",
-    "Every project uses real public data, reports its limitations plainly, and can be reproduced "
-    "end to end with a single Docker command.",
+    "Every project uses public data (real-world data, plus synthetic EHR records where patient "
+    "privacy requires it), reports its limitations plainly, and can be reproduced end to end with Docker.",
 ]
 HOW_I_WORK = [
-    ("Real data, no placeholder numbers", "Every result comes from an end-to-end run on public datasets."),
+    ("No placeholder numbers", "Every result comes from an end-to-end run on public datasets."),
     ("Bias-aware design", "Leakage, immortal time, confounding and reporting bias are designed out and tested for."),
     ("Reproducible by default", "Pinned data and dependencies, automated tests and Docker for every project."),
     ("Honest reporting", "Limitations, small samples and negative results are stated plainly."),
@@ -146,7 +146,7 @@ def index() -> str:
 </section>
 <section id="work">
   <h2>Selected work</h2>
-  <p class="section-intro">Eight end-to-end projects on real public health data. Each one is tested, reproducible with Docker and open on GitHub.</p>
+  <p class="section-intro">Eight end-to-end projects on public health data, from national surveys and FDA reports to EHR and synthetic patient records. Each one is tested, reproducible with Docker and open on GitHub.</p>
   <div class="grid">{cards}</div>
 </section>
 <section id="skills">

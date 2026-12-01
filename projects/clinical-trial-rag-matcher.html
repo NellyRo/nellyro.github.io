@@ -32,7 +32,7 @@
   <figure><img src="../assets/img/clinical-trial-rag-matcher.png" alt="Dense versus hybrid retrieval performance"><figcaption>Dense versus hybrid retrieval performance</figcaption></figure>
   <div class="prose">
     <h2>Approach</h2>
-    <ul><li>Embedded eligibility criteria with sentence-transformer models (MiniLM, S-PubMedBert) and retrieved trials with FAISS.</li><li>Added deterministic guardrails for age, sex, exclusion terms with negation handling and lab thresholds.</li><li>Returned the exact criterion text behind every match and rejection, so results are grounded and auditable.</li></ul>
+    <ul><li>Embedded eligibility criteria with sentence-transformer models (MiniLM, S-PubMedBert) and retrieved trials with FAISS.</li><li>Added deterministic guardrails for age, sex, exclusion terms with negation handling and lab thresholds.</li><li>Recorded the exact criterion text behind every rejection, and attached the most relevant inclusion criteria to every recommended trial, so results are grounded and auditable.</li></ul>
     <h2>Results</h2>
     <ul><li>Guardrails cut excluded trials in the top 5 from 30-40% to 10%.</li><li>Exclusion-Conflict Precision rose from 0.67 to 0.83-0.86, at the cost of 6 false rejections of eligible patients.</li></ul>
     

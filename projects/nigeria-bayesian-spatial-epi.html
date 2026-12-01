@@ -29,7 +29,7 @@
     <div class="fact"><h2>Data</h2><p>geoBoundaries state boundaries (36 states and the FCT) and DHS state indicators from the Nigeria DHS 2018 and 2025.</p></div>
     <div class="fact"><h2>Headline</h2><p><strong>12 states</strong> with high-certainty excess malaria risk</p></div>
   </div>
-  <figure><img src="../assets/img/nigeria-bayesian-spatial-epi.png" alt="Map of the probability that each state exceeds the national rate"><figcaption>Map of the probability that each state exceeds the national rate</figcaption></figure>
+  <figure><img src="../assets/img/nigeria-bayesian-spatial-epi.png" alt="Probability that each state&#x27;s risk exceeds the national rate, Nigeria DHS 2018 (red outline: at least 90%)"><figcaption>Probability that each state&#x27;s risk exceeds the national rate, Nigeria DHS 2018 (red outline: at least 90%)</figcaption></figure>
   <div class="prose">
     <h2>Approach</h2>
     <ul><li>Measured spatial clustering with Moran&#x27;s I and local hotspots with LISA, using Queen contiguity.</li><li>Fitted a BYM2 Bayesian small-area model in PyMC to separate real geographic risk from survey noise.</li><li>Computed the posterior probability that each state exceeds the national rate.</li><li>Built an interactive Streamlit dashboard for policy and NGO prioritisation.</li></ul>

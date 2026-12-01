@@ -32,7 +32,7 @@
   <figure><img src="../assets/img/clinical-ehr-risk-model.png" alt="ROC and precision-recall curves for both outcomes"><figcaption>ROC and precision-recall curves for both outcomes</figcaption></figure>
   <div class="prose">
     <h2>Approach</h2>
-    <ul><li>Built a leakage-safe cohort using only labs and vitals from the first 24 hours of each stay.</li><li>Compared logistic regression with LightGBM using repeated patient-grouped cross-validation.</li><li>Reported discrimination with bootstrap confidence intervals and checked calibration.</li></ul>
+    <ul><li>Built a leakage-safe cohort using demographics, ICU type, ICD comorbidities and laboratory results from the first 24 hours of each stay only.</li><li>Compared logistic regression with LightGBM using repeated patient-grouped cross-validation.</li><li>Reported discrimination with bootstrap confidence intervals and checked calibration.</li></ul>
     <h2>Results</h2>
     <ul><li>Prolonged ICU stay: logistic regression AUROC 0.67 (95% CI 0.57-0.80).</li><li>In-hospital death, with only 7 events, showed no reliable discrimination (AUROC 0.58, CI 0.26-0.80), reported openly as underpowered.</li></ul>
     

@@ -20,7 +20,15 @@
     ],
     "image": "synthea-fhir-clinical-nlp.png",
     "image_alt": "Phenotype classification performance by condition",
-    "stack": ["Python", "HL7 FHIR R4", "Transformers", "Bio_ClinicalBERT", "scikit-learn", "pytest", "Docker"],
+    "stack": [
+      "Python",
+      "HL7 FHIR R4",
+      "Transformers",
+      "Bio_ClinicalBERT",
+      "scikit-learn",
+      "pytest",
+      "Docker"
+    ],
     "engineering": "18 tests covering FHIR parsing, patient leakage and end-to-end inference; Docker build."
   },
   {
@@ -44,7 +52,14 @@
     ],
     "image": "omop-target-trial-emulation.png",
     "image_alt": "Covariate balance before and after weighting (Love plot)",
-    "stack": ["Python", "OMOP CDM", "lifelines", "scikit-learn", "pytest", "Docker"],
+    "stack": [
+      "Python",
+      "OMOP CDM",
+      "lifelines",
+      "scikit-learn",
+      "pytest",
+      "Docker"
+    ],
     "engineering": "15 tests covering immortal-time bias, weights and end-to-end estimates; Docker build."
   },
   {
@@ -71,7 +86,16 @@
     "image_alt": "ROC curves of four signal-detection methods against the OMOP reference set",
     "extra_image": "faers-glp1.png",
     "extra_image_alt": "Reporting odds ratios for GLP-1 receptor agonists across seven events",
-    "stack": ["SQL", "DuckDB", "Python", "RxNorm", "MedDRA", "R (openEBGM)", "pytest", "Docker"],
+    "stack": [
+      "SQL",
+      "DuckDB",
+      "Python",
+      "RxNorm",
+      "MedDRA",
+      "R (openEBGM)",
+      "pytest",
+      "Docker"
+    ],
     "engineering": "22 tests including statistics against hand calculations and openEBGM; SHA-256 pinned data; Docker build reproduces every result exactly."
   },
   {
@@ -84,7 +108,7 @@
     "question": "Can data from the first 24 hours in the ICU predict in-hospital death and ICU stays longer than three days?",
     "data": "MIMIC-IV Clinical Database Demo v2.2 (PhysioNet): 85 adults, first ICU stay each.",
     "approach": [
-      "Built a leakage-safe cohort using only labs and vitals from the first 24 hours of each stay.",
+      "Built a leakage-safe cohort using demographics, ICU type, ICD comorbidities and laboratory results from the first 24 hours of each stay only.",
       "Compared logistic regression with LightGBM using repeated patient-grouped cross-validation.",
       "Reported discrimination with bootstrap confidence intervals and checked calibration."
     ],
@@ -94,7 +118,14 @@
     ],
     "image": "clinical-ehr-risk-model.png",
     "image_alt": "ROC and precision-recall curves for both outcomes",
-    "stack": ["Python", "MIMIC-IV", "LightGBM", "scikit-learn", "pytest", "Docker"],
+    "stack": [
+      "Python",
+      "MIMIC-IV",
+      "LightGBM",
+      "scikit-learn",
+      "pytest",
+      "Docker"
+    ],
     "engineering": "10 tests for patient and time leakage and valid probabilities; SHA-256 verified downloads; Docker build."
   },
   {
@@ -109,7 +140,7 @@
     "approach": [
       "Embedded eligibility criteria with sentence-transformer models (MiniLM, S-PubMedBert) and retrieved trials with FAISS.",
       "Added deterministic guardrails for age, sex, exclusion terms with negation handling and lab thresholds.",
-      "Returned the exact criterion text behind every match and rejection, so results are grounded and auditable."
+      "Recorded the exact criterion text behind every rejection, and attached the most relevant inclusion criteria to every recommended trial, so results are grounded and auditable."
     ],
     "results": [
       "Guardrails cut excluded trials in the top 5 from 30-40% to 10%.",
@@ -117,7 +148,14 @@
     ],
     "image": "clinical-trial-rag-matcher.png",
     "image_alt": "Dense versus hybrid retrieval performance",
-    "stack": ["Python", "ClinicalTrials.gov API", "sentence-transformers", "FAISS", "pytest", "Docker"],
+    "stack": [
+      "Python",
+      "ClinicalTrials.gov API",
+      "sentence-transformers",
+      "FAISS",
+      "pytest",
+      "Docker"
+    ],
     "engineering": "21 tests for criteria parsing, exclusion filtering and grounded results; Docker build."
   },
   {
@@ -141,7 +179,17 @@
     ],
     "image": "nhanes-diabetes-mortality-survival.png",
     "image_alt": "Survey-weighted hazard ratios by glycaemic status",
-    "stack": ["R", "tidyverse", "survival", "survey", "SQL", "DuckDB", "testthat", "renv", "Docker"],
+    "stack": [
+      "R",
+      "tidyverse",
+      "survival",
+      "survey",
+      "SQL",
+      "DuckDB",
+      "testthat",
+      "renv",
+      "Docker"
+    ],
     "engineering": "16 testthat tests including SQL logic on fixtures and NCHS published sample sizes; renv lockfile; Docker build reproduces every result exactly."
   },
   {
@@ -164,8 +212,17 @@
       "12 states for malaria and 8 for under-5 mortality exceed the national rate with at least 90% posterior probability; the model converged cleanly (R-hat ≤ 1.004, no divergences)."
     ],
     "image": "nigeria-bayesian-spatial-epi.png",
-    "image_alt": "Map of the probability that each state exceeds the national rate",
-    "stack": ["Python", "PyMC", "GeoPandas", "PySAL", "Streamlit", "Plotly", "pytest", "Docker"],
+    "image_alt": "Probability that each state's risk exceeds the national rate, Nigeria DHS 2018 (red outline: at least 90%)",
+    "stack": [
+      "Python",
+      "PyMC",
+      "GeoPandas",
+      "PySAL",
+      "Streamlit",
+      "Plotly",
+      "pytest",
+      "Docker"
+    ],
     "engineering": "18 tests covering data harmonisation, MCMC convergence and the dashboard; Docker build."
   },
   {
@@ -187,8 +244,15 @@
       "The ML detectors caught all 3 test outbreaks but raised 14 false alarms in a quiet year; Farrington raised none but caught 2 of 3."
     ],
     "image": "nigeria-epidemic-surveillance-ml.png",
-    "image_alt": "Weekly cholera cases with outbreak alerts from each method",
-    "stack": ["Python", "statsmodels", "scikit-learn", "WHO GHO API", "pytest", "Docker"],
+    "image_alt": "Weekly cholera cases with prospective thresholds and each method's alerts, plus annual measles cases with an epidemic threshold",
+    "stack": [
+      "Python",
+      "statsmodels",
+      "scikit-learn",
+      "WHO GHO API",
+      "pytest",
+      "Docker"
+    ],
     "engineering": "14 tests for future-data leakage, alert thresholds and end-to-end runs; Docker build."
   }
 ]
