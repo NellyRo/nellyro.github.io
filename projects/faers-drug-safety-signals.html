@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug Safety Signal Detection in FDA FAERS | Nelly Eke Okoroafo</title>
+<meta name="description" content="Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="Drug Safety Signal Detection in FDA FAERS | Nelly Eke Okoroafo">
+<meta property="og:description" content="Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>Drug Safety Signal Detection in FDA FAERS</h1>
+  <p class="summary">Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>How well do standard pharmacovigilance methods find known adverse drug reactions in FDA&#x27;s spontaneous reports, and what do they show for GLP-1 receptor agonists?</p></div>
+    <div class="fact"><h2>Data</h2><p>FDA Adverse Event Reporting System, eight quarters (2024 Q4 to 2026 Q3): 3,269,380 report versions, 2,881,294 cases after deduplication. Benchmark: the OMOP reference set (161 positive and 227 negative controls).</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>2.9M</strong> deduplicated FDA adverse-event cases</p></div>
+  </div>
+  <figure><img src="../assets/img/faers-drug-safety-signals.png" alt="ROC curves of four signal-detection methods against the OMOP reference set"><figcaption>ROC curves of four signal-detection methods against the OMOP reference set</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>In SQL (DuckDB): loaded the raw quarterly files with row-level reject tracking, kept the latest version of each case, removed deleted cases and normalised drug names to RxNorm ingredients.</li><li>In Python: computed PRR, ROR, the BCPNN information component and MGPS/EBGM, validating the EBGM implementation against the openEBGM R package.</li><li>Measured each method&#x27;s ability to separate known reactions from negative controls (AUC with bootstrap CIs, sensitivity and specificity at published thresholds).</li><li>Screened five GLP-1 receptor agonists against seven label and safety-review events.</li></ul>
+    <h2>Results</h2>
+    <ul><li>The Bayesian lower bounds (IC025, EB05) performed best: AUC 0.74 (0.69-0.79) vs 0.70 for PRR.</li><li>Acute myocardial infarction was not detectable by any method (AUC about 0.5), a known limit of spontaneous reporting.</li><li>Strong GLP-1 signals for gastrointestinal events and NAION with semaglutide; no signal for suicidality, in line with FDA and EMA reviews.</li></ul>
+    <figure><img src="../assets/img/faers-glp1.png" alt="Reporting odds ratios for GLP-1 receptor agonists across seven events" loading="lazy"><figcaption>Reporting odds ratios for GLP-1 receptor agonists across seven events</figcaption></figure>
+    <h2>Tools</h2>
+    <ul class="stack"><li>SQL</li><li>DuckDB</li><li>Python</li><li>RxNorm</li><li>MedDRA</li><li>R (openEBGM)</li><li>pytest</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>22 tests including statistics against hand calculations and openEBGM; SHA-256 pinned data; Docker build reproduces every result exactly.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/faers-drug-safety-signals">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="omop-target-trial-emulation.html"><small>&larr; Previous</small>Target Trial Emulation on OMOP</a><a href="clinical-ehr-risk-model.html" style="text-align:right"><small>Next &rarr;</small>First-24-Hour ICU Risk Models</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diabetes, Prediabetes and Mortality (NHANES) | Nelly Eke Okoroafo</title>
+<meta name="description" content="Survey-weighted survival analysis of 44,000 US adults followed for up to 20 years, with the cohort built in SQL and the analysis in R.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="Diabetes, Prediabetes and Mortality (NHANES) | Nelly Eke Okoroafo">
+<meta property="og:description" content="Survey-weighted survival analysis of 44,000 US adults followed for up to 20 years, with the cohort built in SQL and the analysis in R.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>Diabetes, Prediabetes and Mortality (NHANES)</h1>
+  <p class="summary">Survey-weighted survival analysis of 44,000 US adults followed for up to 20 years, with the cohort built in SQL and the analysis in R.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>Are undiagnosed diabetes, diagnosed diabetes and prediabetes associated with all-cause and cardiovascular mortality in US adults?</p></div>
+    <div class="fact"><h2>Data</h2><p>NHANES 1999-2018 (10 cycles) linked to the National Death Index through 2019: 43,998 adults aged 20-79, 5,140 deaths, 428,000 person-years.</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>1.66</strong> adjusted hazard ratio for death with diagnosed diabetes</p></div>
+  </div>
+  <figure><img src="../assets/img/nhanes-diabetes-mortality-survival.png" alt="Survey-weighted hazard ratios by glycaemic status"><figcaption>Survey-weighted hazard ratios by glycaemic status</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>In SQL (DuckDB): parsed the fixed-width death records, harmonised ten survey cycles and applied every eligibility rule with a recorded participant flow.</li><li>In R: fitted survey-weighted Cox models using NHANES&#x27;s complex design, with the cohort analysed as a domain so standard errors stay correct.</li><li>Treated non-cardiovascular death as a competing risk (Aalen-Johansen, Fine-Gray) and modelled HbA1c as a continuous spline.</li><li>Checked the main result in four sensitivity analyses, including age as the time scale.</li></ul>
+    <h2>Results</h2>
+    <ul><li>Diagnosed diabetes: fully adjusted all-cause hazard ratio 1.66 (1.51-1.84), stable across every sensitivity analysis.</li><li>Prediabetes: no independent excess risk once age and other risk factors are accounted for (HR 1.00, 0.90-1.11).</li></ul>
+    
+    <h2>Tools</h2>
+    <ul class="stack"><li>R</li><li>tidyverse</li><li>survival</li><li>survey</li><li>SQL</li><li>DuckDB</li><li>testthat</li><li>renv</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>16 testthat tests including SQL logic on fixtures and NCHS published sample sizes; renv lockfile; Docker build reproduces every result exactly.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/nhanes-diabetes-mortality-survival">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="clinical-trial-rag-matcher.html"><small>&larr; Previous</small>Clinical Trial Matching with Eligibility Guardrails</a><a href="nigeria-bayesian-spatial-epi.html" style="text-align:right"><small>Next &rarr;</small>Bayesian Small-Area Health Mapping for Nigeria</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>

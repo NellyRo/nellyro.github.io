@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cholera Outbreak Detection and Forecasting in Nigeria | Nelly Eke Okoroafo</title>
+<meta name="description" content="Comparing a classic public-health outbreak algorithm with machine-learning forecasters on real Nigerian cholera data.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="Cholera Outbreak Detection and Forecasting in Nigeria | Nelly Eke Okoroafo">
+<meta property="og:description" content="Comparing a classic public-health outbreak algorithm with machine-learning forecasters on real Nigerian cholera data.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>Cholera Outbreak Detection and Forecasting in Nigeria</h1>
+  <p class="summary">Comparing a classic public-health outbreak algorithm with machine-learning forecasters on real Nigerian cholera data.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>Can statistical and machine-learning methods detect cholera outbreaks in Nigeria early without raising too many false alarms?</p></div>
+    <div class="fact"><h2>Data</h2><p>Weekly cholera cases in Nigeria 2012-2017 (HDX/OCHA, 313 weeks) and WHO Global Health Observatory annual indicators.</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>66 vs 127</strong> weekly forecast error, ML vs seasonal baseline</p></div>
+  </div>
+  <figure><img src="../assets/img/nigeria-epidemic-surveillance-ml.png" alt="Weekly cholera cases with outbreak alerts from each method"><figcaption>Weekly cholera cases with outbreak alerts from each method</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>Implemented the Farrington-flexible outbreak detection algorithm used by public-health agencies.</li><li>Built Ridge and gradient-boosting forecasters with negative-binomial prediction intervals.</li><li>Evaluated on a strict temporal split and with simulated outbreaks to measure false-alarm rates.</li></ul>
+    <h2>Results</h2>
+    <ul><li>Ridge halved the forecast error of a seasonal baseline (MAE 66 vs 127 cases per week).</li><li>The ML detectors caught all 3 test outbreaks but raised 14 false alarms in a quiet year; Farrington raised none but caught 2 of 3.</li></ul>
+    
+    <h2>Tools</h2>
+    <ul class="stack"><li>Python</li><li>statsmodels</li><li>scikit-learn</li><li>WHO GHO API</li><li>pytest</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>14 tests for future-data leakage, alert thresholds and end-to-end runs; Docker build.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/nigeria-epidemic-surveillance-ml">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="nigeria-bayesian-spatial-epi.html"><small>&larr; Previous</small>Bayesian Small-Area Health Mapping for Nigeria</a><span></span></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>

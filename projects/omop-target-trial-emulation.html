@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target Trial Emulation on OMOP | Nelly Eke Okoroafo</title>
+<meta name="description" content="Emulating a randomised trial of early anticoagulation in the ICU from observational OMOP data, with the full causal-inference toolkit.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="Target Trial Emulation on OMOP | Nelly Eke Okoroafo">
+<meta property="og:description" content="Emulating a randomised trial of early anticoagulation in the ICU from observational OMOP data, with the full causal-inference toolkit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>Target Trial Emulation on OMOP</h1>
+  <p class="summary">Emulating a randomised trial of early anticoagulation in the ICU from observational OMOP data, with the full causal-inference toolkit.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>Does starting anticoagulation within 24 hours of ICU admission change 28-day mortality?</p></div>
+    <div class="fact"><h2>Data</h2><p>MIMIC-IV Demo in the OMOP Common Data Model v0.9 (PhysioNet): 67 eligible new users, 36 treated.</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>4 estimators</strong> IPTW, overlap weights, AIPW and Cox, cross-checked</p></div>
+  </div>
+  <figure><img src="../assets/img/omop-target-trial-emulation.png" alt="Covariate balance before and after weighting (Love plot)"><figcaption>Covariate balance before and after weighting (Love plot)</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>Specified the target trial protocol (eligibility, strategies, time zero, outcome) following the TARGET framework.</li><li>Built a new-user cohort with a synchronised time zero and confounders measured strictly before treatment.</li><li>Estimated effects with stabilised IPTW, overlap weights and doubly robust AIPW with bootstrap confidence intervals, plus weighted Kaplan-Meier and Cox models.</li><li>Checked positivity and covariate balance (Love plot) and quantified robustness to unmeasured confounding with E-values.</li></ul>
+    <h2>Results</h2>
+    <ul><li>No detectable effect: risk difference +0.8 percentage points (95% CI -7.9 to +10.2), hazard ratio 1.26 (0.29-5.49).</li><li>With only 8 deaths this is a methods demonstration, ready to run on the full MIMIC-IV OMOP database, not clinical evidence.</li></ul>
+    
+    <h2>Tools</h2>
+    <ul class="stack"><li>Python</li><li>OMOP CDM</li><li>lifelines</li><li>scikit-learn</li><li>pytest</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>15 tests covering immortal-time bias, weights and end-to-end estimates; Docker build.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/omop-target-trial-emulation">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="synthea-fhir-clinical-nlp.html"><small>&larr; Previous</small>Clinical NLP on HL7 FHIR Records</a><a href="faers-drug-safety-signals.html" style="text-align:right"><small>Next &rarr;</small>Drug Safety Signal Detection in FDA FAERS</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>

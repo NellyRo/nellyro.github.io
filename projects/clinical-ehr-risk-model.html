@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-24-Hour ICU Risk Models | Nelly Eke Okoroafo</title>
+<meta name="description" content="Predicting in-hospital death and prolonged ICU stay from first-day EHR data, with leakage-safe design and honest reporting of an underpowered outcome.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="First-24-Hour ICU Risk Models | Nelly Eke Okoroafo">
+<meta property="og:description" content="Predicting in-hospital death and prolonged ICU stay from first-day EHR data, with leakage-safe design and honest reporting of an underpowered outcome.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>First-24-Hour ICU Risk Models</h1>
+  <p class="summary">Predicting in-hospital death and prolonged ICU stay from first-day EHR data, with leakage-safe design and honest reporting of an underpowered outcome.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>Can data from the first 24 hours in the ICU predict in-hospital death and ICU stays longer than three days?</p></div>
+    <div class="fact"><h2>Data</h2><p>MIMIC-IV Clinical Database Demo v2.2 (PhysioNet): 85 adults, first ICU stay each.</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>0.67</strong> AUROC for prolonged ICU stay</p></div>
+  </div>
+  <figure><img src="../assets/img/clinical-ehr-risk-model.png" alt="ROC and precision-recall curves for both outcomes"><figcaption>ROC and precision-recall curves for both outcomes</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>Built a leakage-safe cohort using only labs and vitals from the first 24 hours of each stay.</li><li>Compared logistic regression with LightGBM using repeated patient-grouped cross-validation.</li><li>Reported discrimination with bootstrap confidence intervals and checked calibration.</li></ul>
+    <h2>Results</h2>
+    <ul><li>Prolonged ICU stay: logistic regression AUROC 0.67 (95% CI 0.57-0.80).</li><li>In-hospital death, with only 7 events, showed no reliable discrimination (AUROC 0.58, CI 0.26-0.80), reported openly as underpowered.</li></ul>
+    
+    <h2>Tools</h2>
+    <ul class="stack"><li>Python</li><li>MIMIC-IV</li><li>LightGBM</li><li>scikit-learn</li><li>pytest</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>10 tests for patient and time leakage and valid probabilities; SHA-256 verified downloads; Docker build.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/clinical-ehr-risk-model">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="faers-drug-safety-signals.html"><small>&larr; Previous</small>Drug Safety Signal Detection in FDA FAERS</a><a href="clinical-trial-rag-matcher.html" style="text-align:right"><small>Next &rarr;</small>Clinical Trial Matching with Eligibility Guardrails</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "synthea-fhir-clinical-nlp",
+    "title": "Clinical NLP on HL7 FHIR Records",
+    "area": "Clinical AI & NLP",
+    "summary": "Recovering diagnoses, medications and procedures from clinical notes, and identifying cardiometabolic conditions from note text alone.",
+    "headline_stat": "88.5%",
+    "headline_label": "of prescribed medications recovered from notes",
+    "question": "How much clinical information can NLP recover from free-text notes, and can note text identify the cardiometabolic conditions recorded in the structured FHIR record?",
+    "data": "Synthea HL7 FHIR R4 sample: 112 synthetic patients and 7,548 clinical notes, of which 1,342 were analysed.",
+    "approach": [
+      "Parsed FHIR R4 patient bundles and decoded the base64-encoded notes in DocumentReference resources.",
+      "Extracted entities with a biomedical named-entity recognition model and compared them with the structured record.",
+      "Trained TF-IDF and Bio_ClinicalBERT classifiers for five cardiometabolic phenotypes, masking diagnosis words so the models could not simply read the answer.",
+      "Validated with patient-grouped cross-validation so no patient appears in both training and test folds."
+    ],
+    "results": [
+      "NER recovered 88.5% of prescribed medications, but only 48% of diagnoses and 26% of procedures.",
+      "With diagnoses masked, the classifier reached a macro AUROC of 0.88 (hypertension 0.96)."
+    ],
+    "image": "synthea-fhir-clinical-nlp.png",
+    "image_alt": "Phenotype classification performance by condition",
+    "stack": ["Python", "HL7 FHIR R4", "Transformers", "Bio_ClinicalBERT", "scikit-learn", "pytest", "Docker"],
+    "engineering": "18 tests covering FHIR parsing, patient leakage and end-to-end inference; Docker build."
+  },
+  {
+    "slug": "omop-target-trial-emulation",
+    "title": "Target Trial Emulation on OMOP",
+    "area": "Real-World Evidence",
+    "summary": "Emulating a randomised trial of early anticoagulation in the ICU from observational OMOP data, with the full causal-inference toolkit.",
+    "headline_stat": "4 estimators",
+    "headline_label": "IPTW, overlap weights, AIPW and Cox, cross-checked",
+    "question": "Does starting anticoagulation within 24 hours of ICU admission change 28-day mortality?",
+    "data": "MIMIC-IV Demo in the OMOP Common Data Model v0.9 (PhysioNet): 67 eligible new users, 36 treated.",
+    "approach": [
+      "Specified the target trial protocol (eligibility, strategies, time zero, outcome) following the TARGET framework.",
+      "Built a new-user cohort with a synchronised time zero and confounders measured strictly before treatment.",
+      "Estimated effects with stabilised IPTW, overlap weights and doubly robust AIPW with bootstrap confidence intervals, plus weighted Kaplan-Meier and Cox models.",
+      "Checked positivity and covariate balance (Love plot) and quantified robustness to unmeasured confounding with E-values."
+    ],
+    "results": [
+      "No detectable effect: risk difference +0.8 percentage points (95% CI -7.9 to +10.2), hazard ratio 1.26 (0.29-5.49).",
+      "With only 8 deaths this is a methods demonstration, ready to run on the full MIMIC-IV OMOP database, not clinical evidence."
+    ],
+    "image": "omop-target-trial-emulation.png",
+    "image_alt": "Covariate balance before and after weighting (Love plot)",
+    "stack": ["Python", "OMOP CDM", "lifelines", "scikit-learn", "pytest", "Docker"],
+    "engineering": "15 tests covering immortal-time bias, weights and end-to-end estimates; Docker build."
+  },
+  {
+    "slug": "faers-drug-safety-signals",
+    "title": "Drug Safety Signal Detection in FDA FAERS",
+    "area": "Pharmacovigilance",
+    "summary": "Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.",
+    "headline_stat": "2.9M",
+    "headline_label": "deduplicated FDA adverse-event cases",
+    "question": "How well do standard pharmacovigilance methods find known adverse drug reactions in FDA's spontaneous reports, and what do they show for GLP-1 receptor agonists?",
+    "data": "FDA Adverse Event Reporting System, eight quarters (2024 Q4 to 2026 Q3): 3,269,380 report versions, 2,881,294 cases after deduplication. Benchmark: the OMOP reference set (161 positive and 227 negative controls).",
+    "approach": [
+      "In SQL (DuckDB): loaded the raw quarterly files with row-level reject tracking, kept the latest version of each case, removed deleted cases and normalised drug names to RxNorm ingredients.",
+      "In Python: computed PRR, ROR, the BCPNN information component and MGPS/EBGM, validating the EBGM implementation against the openEBGM R package.",
+      "Measured each method's ability to separate known reactions from negative controls (AUC with bootstrap CIs, sensitivity and specificity at published thresholds).",
+      "Screened five GLP-1 receptor agonists against seven label and safety-review events."
+    ],
+    "results": [
+      "The Bayesian lower bounds (IC025, EB05) performed best: AUC 0.74 (0.69-0.79) vs 0.70 for PRR.",
+      "Acute myocardial infarction was not detectable by any method (AUC about 0.5), a known limit of spontaneous reporting.",
+      "Strong GLP-1 signals for gastrointestinal events and NAION with semaglutide; no signal for suicidality, in line with FDA and EMA reviews."
+    ],
+    "image": "faers-drug-safety-signals.png",
+    "image_alt": "ROC curves of four signal-detection methods against the OMOP reference set",
+    "extra_image": "faers-glp1.png",
+    "extra_image_alt": "Reporting odds ratios for GLP-1 receptor agonists across seven events",
+    "stack": ["SQL", "DuckDB", "Python", "RxNorm", "MedDRA", "R (openEBGM)", "pytest", "Docker"],
+    "engineering": "22 tests including statistics against hand calculations and openEBGM; SHA-256 pinned data; Docker build reproduces every result exactly."
+  },
+  {
+    "slug": "clinical-ehr-risk-model",
+    "title": "First-24-Hour ICU Risk Models",
+    "area": "Clinical Prediction",
+    "summary": "Predicting in-hospital death and prolonged ICU stay from first-day EHR data, with leakage-safe design and honest reporting of an underpowered outcome.",
+    "headline_stat": "0.67",
+    "headline_label": "AUROC for prolonged ICU stay",
+    "question": "Can data from the first 24 hours in the ICU predict in-hospital death and ICU stays longer than three days?",
+    "data": "MIMIC-IV Clinical Database Demo v2.2 (PhysioNet): 85 adults, first ICU stay each.",
+    "approach": [
+      "Built a leakage-safe cohort using only labs and vitals from the first 24 hours of each stay.",
+      "Compared logistic regression with LightGBM using repeated patient-grouped cross-validation.",
+      "Reported discrimination with bootstrap confidence intervals and checked calibration."
+    ],
+    "results": [
+      "Prolonged ICU stay: logistic regression AUROC 0.67 (95% CI 0.57-0.80).",
+      "In-hospital death, with only 7 events, showed no reliable discrimination (AUROC 0.58, CI 0.26-0.80), reported openly as underpowered."
+    ],
+    "image": "clinical-ehr-risk-model.png",
+    "image_alt": "ROC and precision-recall curves for both outcomes",
+    "stack": ["Python", "MIMIC-IV", "LightGBM", "scikit-learn", "pytest", "Docker"],
+    "engineering": "10 tests for patient and time leakage and valid probabilities; SHA-256 verified downloads; Docker build."
+  },
+  {
+    "slug": "clinical-trial-rag-matcher",
+    "title": "Clinical Trial Matching with Eligibility Guardrails",
+    "area": "Clinical AI & Retrieval",
+    "summary": "Matching patients to real ClinicalTrials.gov trials with semantic search, plus rule-based guardrails that stop recommendations a patient is excluded from.",
+    "headline_stat": "30-40% → 10%",
+    "headline_label": "excluded trials in the top 5 results",
+    "question": "Can rule-based eligibility checks stop semantic search from recommending clinical trials a patient is excluded from?",
+    "data": "400 type 2 diabetes and heart-failure trials from the ClinicalTrials.gov API v2, and 30 hand-annotated patient-trial pairs.",
+    "approach": [
+      "Embedded eligibility criteria with sentence-transformer models (MiniLM, S-PubMedBert) and retrieved trials with FAISS.",
+      "Added deterministic guardrails for age, sex, exclusion terms with negation handling and lab thresholds.",
+      "Returned the exact criterion text behind every match and rejection, so results are grounded and auditable."
+    ],
+    "results": [
+      "Guardrails cut excluded trials in the top 5 from 30-40% to 10%.",
+      "Exclusion-Conflict Precision rose from 0.67 to 0.83-0.86, at the cost of 6 false rejections of eligible patients."
+    ],
+    "image": "clinical-trial-rag-matcher.png",
+    "image_alt": "Dense versus hybrid retrieval performance",
+    "stack": ["Python", "ClinicalTrials.gov API", "sentence-transformers", "FAISS", "pytest", "Docker"],
+    "engineering": "21 tests for criteria parsing, exclusion filtering and grounded results; Docker build."
+  },
+  {
+    "slug": "nhanes-diabetes-mortality-survival",
+    "title": "Diabetes, Prediabetes and Mortality (NHANES)",
+    "area": "Epidemiology & Biostatistics",
+    "summary": "Survey-weighted survival analysis of 44,000 US adults followed for up to 20 years, with the cohort built in SQL and the analysis in R.",
+    "headline_stat": "1.66",
+    "headline_label": "adjusted hazard ratio for death with diagnosed diabetes",
+    "question": "Are undiagnosed diabetes, diagnosed diabetes and prediabetes associated with all-cause and cardiovascular mortality in US adults?",
+    "data": "NHANES 1999-2018 (10 cycles) linked to the National Death Index through 2019: 43,998 adults aged 20-79, 5,140 deaths, 428,000 person-years.",
+    "approach": [
+      "In SQL (DuckDB): parsed the fixed-width death records, harmonised ten survey cycles and applied every eligibility rule with a recorded participant flow.",
+      "In R: fitted survey-weighted Cox models using NHANES's complex design, with the cohort analysed as a domain so standard errors stay correct.",
+      "Treated non-cardiovascular death as a competing risk (Aalen-Johansen, Fine-Gray) and modelled HbA1c as a continuous spline.",
+      "Checked the main result in four sensitivity analyses, including age as the time scale."
+    ],
+    "results": [
+      "Diagnosed diabetes: fully adjusted all-cause hazard ratio 1.66 (1.51-1.84), stable across every sensitivity analysis.",
+      "Prediabetes: no independent excess risk once age and other risk factors are accounted for (HR 1.00, 0.90-1.11)."
+    ],
+    "image": "nhanes-diabetes-mortality-survival.png",
+    "image_alt": "Survey-weighted hazard ratios by glycaemic status",
+    "stack": ["R", "tidyverse", "survival", "survey", "SQL", "DuckDB", "testthat", "renv", "Docker"],
+    "engineering": "16 testthat tests including SQL logic on fixtures and NCHS published sample sizes; renv lockfile; Docker build reproduces every result exactly."
+  },
+  {
+    "slug": "nigeria-bayesian-spatial-epi",
+    "title": "Bayesian Small-Area Health Mapping for Nigeria",
+    "area": "Spatial Epidemiology",
+    "summary": "Mapping child malaria and mortality risk across Nigeria's 36 states and the FCT with a Bayesian spatial model and an interactive dashboard for prioritisation.",
+    "headline_stat": "12 states",
+    "headline_label": "with high-certainty excess malaria risk",
+    "question": "Which Nigerian states have high-certainty excess child malaria and mortality risk once survey noise is accounted for?",
+    "data": "geoBoundaries state boundaries (36 states and the FCT) and DHS state indicators from the Nigeria DHS 2018 and 2025.",
+    "approach": [
+      "Measured spatial clustering with Moran's I and local hotspots with LISA, using Queen contiguity.",
+      "Fitted a BYM2 Bayesian small-area model in PyMC to separate real geographic risk from survey noise.",
+      "Computed the posterior probability that each state exceeds the national rate.",
+      "Built an interactive Streamlit dashboard for policy and NGO prioritisation."
+    ],
+    "results": [
+      "Strong spatial clustering (Moran's I 0.40-0.76).",
+      "12 states for malaria and 8 for under-5 mortality exceed the national rate with at least 90% posterior probability; the model converged cleanly (R-hat ≤ 1.004, no divergences)."
+    ],
+    "image": "nigeria-bayesian-spatial-epi.png",
+    "image_alt": "Map of the probability that each state exceeds the national rate",
+    "stack": ["Python", "PyMC", "GeoPandas", "PySAL", "Streamlit", "Plotly", "pytest", "Docker"],
+    "engineering": "18 tests covering data harmonisation, MCMC convergence and the dashboard; Docker build."
+  },
+  {
+    "slug": "nigeria-epidemic-surveillance-ml",
+    "title": "Cholera Outbreak Detection and Forecasting in Nigeria",
+    "area": "Disease Surveillance",
+    "summary": "Comparing a classic public-health outbreak algorithm with machine-learning forecasters on real Nigerian cholera data.",
+    "headline_stat": "66 vs 127",
+    "headline_label": "weekly forecast error, ML vs seasonal baseline",
+    "question": "Can statistical and machine-learning methods detect cholera outbreaks in Nigeria early without raising too many false alarms?",
+    "data": "Weekly cholera cases in Nigeria 2012-2017 (HDX/OCHA, 313 weeks) and WHO Global Health Observatory annual indicators.",
+    "approach": [
+      "Implemented the Farrington-flexible outbreak detection algorithm used by public-health agencies.",
+      "Built Ridge and gradient-boosting forecasters with negative-binomial prediction intervals.",
+      "Evaluated on a strict temporal split and with simulated outbreaks to measure false-alarm rates."
+    ],
+    "results": [
+      "Ridge halved the forecast error of a seasonal baseline (MAE 66 vs 127 cases per week).",
+      "The ML detectors caught all 3 test outbreaks but raised 14 false alarms in a quiet year; Farrington raised none but caught 2 of 3."
+    ],
+    "image": "nigeria-epidemic-surveillance-ml.png",
+    "image_alt": "Weekly cholera cases with outbreak alerts from each method",
+    "stack": ["Python", "statsmodels", "scikit-learn", "WHO GHO API", "pytest", "Docker"],
+    "engineering": "14 tests for future-data leakage, alert thresholds and end-to-end runs; Docker build."
+  }
+]

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayesian Small-Area Health Mapping for Nigeria | Nelly Eke Okoroafo</title>
+<meta name="description" content="Mapping child malaria and mortality risk across Nigeria&#x27;s 36 states and the FCT with a Bayesian spatial model and an interactive dashboard for prioritisation.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="Bayesian Small-Area Health Mapping for Nigeria | Nelly Eke Okoroafo">
+<meta property="og:description" content="Mapping child malaria and mortality risk across Nigeria&#x27;s 36 states and the FCT with a Bayesian spatial model and an interactive dashboard for prioritisation.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>Bayesian Small-Area Health Mapping for Nigeria</h1>
+  <p class="summary">Mapping child malaria and mortality risk across Nigeria&#x27;s 36 states and the FCT with a Bayesian spatial model and an interactive dashboard for prioritisation.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>Which Nigerian states have high-certainty excess child malaria and mortality risk once survey noise is accounted for?</p></div>
+    <div class="fact"><h2>Data</h2><p>geoBoundaries state boundaries (36 states and the FCT) and DHS state indicators from the Nigeria DHS 2018 and 2025.</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>12 states</strong> with high-certainty excess malaria risk</p></div>
+  </div>
+  <figure><img src="../assets/img/nigeria-bayesian-spatial-epi.png" alt="Map of the probability that each state exceeds the national rate"><figcaption>Map of the probability that each state exceeds the national rate</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>Measured spatial clustering with Moran&#x27;s I and local hotspots with LISA, using Queen contiguity.</li><li>Fitted a BYM2 Bayesian small-area model in PyMC to separate real geographic risk from survey noise.</li><li>Computed the posterior probability that each state exceeds the national rate.</li><li>Built an interactive Streamlit dashboard for policy and NGO prioritisation.</li></ul>
+    <h2>Results</h2>
+    <ul><li>Strong spatial clustering (Moran&#x27;s I 0.40-0.76).</li><li>12 states for malaria and 8 for under-5 mortality exceed the national rate with at least 90% posterior probability; the model converged cleanly (R-hat ≤ 1.004, no divergences).</li></ul>
+    
+    <h2>Tools</h2>
+    <ul class="stack"><li>Python</li><li>PyMC</li><li>GeoPandas</li><li>PySAL</li><li>Streamlit</li><li>Plotly</li><li>pytest</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>18 tests covering data harmonisation, MCMC convergence and the dashboard; Docker build.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/nigeria-bayesian-spatial-epi">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="nhanes-diabetes-mortality-survival.html"><small>&larr; Previous</small>Diabetes, Prediabetes and Mortality (NHANES)</a><a href="nigeria-epidemic-surveillance-ml.html" style="text-align:right"><small>Next &rarr;</small>Cholera Outbreak Detection and Forecasting in Nigeria</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>

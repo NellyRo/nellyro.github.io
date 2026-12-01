@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical NLP on HL7 FHIR Records | Nelly Eke Okoroafo</title>
+<meta name="description" content="Recovering diagnoses, medications and procedures from clinical notes, and identifying cardiometabolic conditions from note text alone.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="Clinical NLP on HL7 FHIR Records | Nelly Eke Okoroafo">
+<meta property="og:description" content="Recovering diagnoses, medications and procedures from clinical notes, and identifying cardiometabolic conditions from note text alone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>Clinical NLP on HL7 FHIR Records</h1>
+  <p class="summary">Recovering diagnoses, medications and procedures from clinical notes, and identifying cardiometabolic conditions from note text alone.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>How much clinical information can NLP recover from free-text notes, and can note text identify the cardiometabolic conditions recorded in the structured FHIR record?</p></div>
+    <div class="fact"><h2>Data</h2><p>Synthea HL7 FHIR R4 sample: 112 synthetic patients and 7,548 clinical notes, of which 1,342 were analysed.</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>88.5%</strong> of prescribed medications recovered from notes</p></div>
+  </div>
+  <figure><img src="../assets/img/synthea-fhir-clinical-nlp.png" alt="Phenotype classification performance by condition"><figcaption>Phenotype classification performance by condition</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>Parsed FHIR R4 patient bundles and decoded the base64-encoded notes in DocumentReference resources.</li><li>Extracted entities with a biomedical named-entity recognition model and compared them with the structured record.</li><li>Trained TF-IDF and Bio_ClinicalBERT classifiers for five cardiometabolic phenotypes, masking diagnosis words so the models could not simply read the answer.</li><li>Validated with patient-grouped cross-validation so no patient appears in both training and test folds.</li></ul>
+    <h2>Results</h2>
+    <ul><li>NER recovered 88.5% of prescribed medications, but only 48% of diagnoses and 26% of procedures.</li><li>With diagnoses masked, the classifier reached a macro AUROC of 0.88 (hypertension 0.96).</li></ul>
+    
+    <h2>Tools</h2>
+    <ul class="stack"><li>Python</li><li>HL7 FHIR R4</li><li>Transformers</li><li>Bio_ClinicalBERT</li><li>scikit-learn</li><li>pytest</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>18 tests covering FHIR parsing, patient leakage and end-to-end inference; Docker build.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/synthea-fhir-clinical-nlp">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><span></span><a href="omop-target-trial-emulation.html" style="text-align:right"><small>Next &rarr;</small>Target Trial Emulation on OMOP</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>
