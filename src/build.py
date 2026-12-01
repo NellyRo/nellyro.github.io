@@ -26,7 +26,7 @@ LEAD = ("I turn complex clinical, EHR and population health data into reproducib
         "standardised pipelines and actionable evidence.")
 DETAIL = ("With an MSc in Epidemiology and fluency in Python, R and SQL, I work across real-world "
           "evidence, pharmacovigilance, clinical analytics and disease surveillance, from OMOP "
-          "analytics and causal inference to predictive ML and clinical NLP. Open to fully remote "
+          "data engineering and causal inference to predictive ML and clinical NLP. Open to fully remote "
           "roles worldwide in health tech, pharma and global public health.")
 ROLES = ["Epidemiologist", "Biostatistician", "Health Data Analyst", "Health Data Scientist",
          "RWE Analyst", "Pharmacovigilance", "Clinical NLP / ML", "Public Health & M&E"]
@@ -38,8 +38,8 @@ SKILLS = [
      "Target trial emulation, propensity scores, IPTW, AIPW, overlap weights, E-values."),
     ("Pharmacovigilance",
      "FAERS case processing, disproportionality analysis (PRR, ROR, BCPNN, EBGM), signal evaluation."),
-    ("Health data standards",
-     "OMOP CDM, HL7 FHIR R4, ICD-10, SNOMED CT, RxNorm, MedDRA."),
+    ("Health data standards & OMOP",
+     "OMOP CDM (SQL ETL, vocabulary mapping, data-quality checks), HL7 FHIR R4, ICD-10, SNOMED CT, RxNorm, LOINC, MedDRA."),
     ("Machine learning & clinical NLP",
      "scikit-learn, LightGBM, transformers (Bio_ClinicalBERT), NER, semantic retrieval with FAISS."),
     ("Surveillance & spatial epidemiology",
@@ -58,7 +58,7 @@ ABOUT_PARAGRAPHS = [
     "to bias and confounding, and I build them the way a data engineer would: version-controlled, "
     "tested and reproducible from raw data to final figure.",
     "My portfolio covers the full range of health data work: survival analysis of national survey "
-    "data, causal inference on electronic health records in the OMOP Common Data Model, drug safety "
+    "data, conversion of raw EHR data into the OMOP Common Data Model and causal inference on OMOP data, drug safety "
     "signal detection in FDA adverse-event reports, clinical NLP on HL7 FHIR records, clinical trial "
     "matching, Bayesian disease mapping and outbreak surveillance for Nigeria.",
     "Every project uses public data (real-world data, plus synthetic EHR records where patient "
@@ -153,7 +153,7 @@ def index() -> str:
 </section>
 <section id="work">
   <h2>Selected work</h2>
-  <p class="section-intro">Eight end-to-end projects on public health data, from national surveys and FDA reports to EHR and synthetic patient records. Each one is tested, reproducible with Docker and open on GitHub.</p>
+  <p class="section-intro">Nine end-to-end projects on public health data, from national surveys and FDA reports to EHR and synthetic patient records. Each one is tested, reproducible with Docker and open on GitHub.</p>
   <div class="grid">{cards}</div>
 </section>
 <section id="skills">

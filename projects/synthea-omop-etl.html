@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthea to OMOP CDM ETL | Nelly Eke Okoroafo</title>
+<meta name="description" content="Converting raw synthetic EHR data into the OMOP Common Data Model in SQL, with standard vocabulary mapping and 103 data-quality checks.">
+<meta name="author" content="Nelly Eke Okoroafo">
+<meta property="og:title" content="Synthea to OMOP CDM ETL | Nelly Eke Okoroafo">
+<meta property="og:description" content="Converting raw synthetic EHR data into the OMOP Common Data Model in SQL, with standard vocabulary mapping and 103 data-quality checks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nellyro.github.io/assets/img/nelly-eke-okoroafo.jpg">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">Nelly Eke Okoroafo</a>
+<nav class="nav" aria-label="Main"><a href="../index.html#work">Work</a><a href="../about.html">About</a><a href="https://github.com/NellyRo">GitHub</a><a href="mailto:nellyrolandeke@gmail.com">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+<article class="case">
+  <a class="back" href="../index.html#work">&larr; All projects</a>
+  <h1>Synthea to OMOP CDM ETL</h1>
+  <p class="summary">Converting raw synthetic EHR data into the OMOP Common Data Model in SQL, with standard vocabulary mapping and 103 data-quality checks.</p>
+  <div class="facts">
+    <div class="fact"><h2>Question</h2><p>Can raw synthetic EHR data be converted into the OMOP Common Data Model with standard vocabularies, without a SNOMED CT licence, and with measurable data quality?</p></div>
+    <div class="fact"><h2>Data</h2><p>Synthea CSV sample: 112 synthetic patients, 7,548 encounters and 118,221 clinical records. OMOP standardised vocabularies from Athena, reduced to a licence-checked subset with no SNOMED CT.</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>103 / 103</strong> data-quality checks passed</p></div>
+  </div>
+  <figure><img src="../assets/img/synthea-omop-etl.png" alt="Share of rows mapped to standard OMOP concepts, by table"><figcaption>Share of rows mapped to standard OMOP concepts, by table</figcaption></figure>
+  <div class="prose">
+    <h2>Approach</h2>
+    <ul><li>Built 14 OMOP CDM v5.4 tables in SQL (DuckDB): persons, visits, conditions, drugs, procedures, devices, measurements, observations, death, observation periods and drug eras.</li><li>Mapped medications through RxNorm, vaccines through CVX, lab results and vital signs through LOINC, and units through UCUM, routing each record to the table of its standard concept&#x27;s domain.</li><li>Kept SNOMED-coded conditions, procedures and devices with their source codes and concept_id 0, because SNOMED CT requires a licence, and added a guard that fails the build if SNOMED enters the vocabulary.</li><li>Ran 103 data-quality checks for conformance, completeness and plausibility, modelled on the OHDSI Data Quality Dashboard.</li></ul>
+    <h2>Results</h2>
+    <ul><li>Drugs 100%, measurements 99.998% and observations 99.3% mapped to standard concepts; every source row accounted for.</li><li>103 of 103 data-quality checks passed, after logging 3,213 simulator-only records as exclusions and repairing 3 stop dates.</li><li>A worked cohort query (metformin new users and their baseline HbA1c) runs on standard concepts alone.</li></ul>
+    
+    <h2>Tools</h2>
+    <ul class="stack"><li>SQL</li><li>DuckDB</li><li>OMOP CDM v5.4</li><li>RxNorm</li><li>LOINC</li><li>Python</li><li>pytest</li><li>Docker</li></ul>
+    <h2>Engineering</h2>
+    <p>19 tests covering every mapping rule, a SNOMED licence guard and README-vs-results sync; SHA-256 pinned source data; Docker build.</p>
+    <p><a class="btn primary" href="https://github.com/NellyRo/synthea-omop-etl">View the code on GitHub</a></p>
+  </div>
+  <nav class="pager" aria-label="More projects"><a href="omop-target-trial-emulation.html"><small>&larr; Previous</small>Target Trial Emulation on OMOP</a><a href="faers-drug-safety-signals.html" style="text-align:right"><small>Next &rarr;</small>Drug Safety Signal Detection in FDA FAERS</a></nav>
+</article>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>&copy; 2026 Nelly Eke Okoroafo</span>
+<span><a href="mailto:nellyrolandeke@gmail.com">nellyrolandeke@gmail.com</a> &middot; <a href="https://github.com/NellyRo">GitHub</a></span>
+</div></footer>
+</body>
+</html>

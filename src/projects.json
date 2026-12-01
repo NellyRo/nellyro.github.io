@@ -63,6 +63,40 @@
     "engineering": "15 tests covering immortal-time bias, weights and end-to-end estimates; Docker build."
   },
   {
+    "slug": "synthea-omop-etl",
+    "title": "Synthea to OMOP CDM ETL",
+    "area": "OMOP Data Engineering",
+    "summary": "Converting raw synthetic EHR data into the OMOP Common Data Model in SQL, with standard vocabulary mapping and 103 data-quality checks.",
+    "headline_stat": "103 / 103",
+    "headline_label": "data-quality checks passed",
+    "question": "Can raw synthetic EHR data be converted into the OMOP Common Data Model with standard vocabularies, without a SNOMED CT licence, and with measurable data quality?",
+    "data": "Synthea CSV sample: 112 synthetic patients, 7,548 encounters and 118,221 clinical records. OMOP standardised vocabularies from Athena, reduced to a licence-checked subset with no SNOMED CT.",
+    "approach": [
+      "Built 14 OMOP CDM v5.4 tables in SQL (DuckDB): persons, visits, conditions, drugs, procedures, devices, measurements, observations, death, observation periods and drug eras.",
+      "Mapped medications through RxNorm, vaccines through CVX, lab results and vital signs through LOINC, and units through UCUM, routing each record to the table of its standard concept's domain.",
+      "Kept SNOMED-coded conditions, procedures and devices with their source codes and concept_id 0, because SNOMED CT requires a licence, and added a guard that fails the build if SNOMED enters the vocabulary.",
+      "Ran 103 data-quality checks for conformance, completeness and plausibility, modelled on the OHDSI Data Quality Dashboard."
+    ],
+    "results": [
+      "Drugs 100%, measurements 99.998% and observations 99.3% mapped to standard concepts; every source row accounted for.",
+      "103 of 103 data-quality checks passed, after logging 3,213 simulator-only records as exclusions and repairing 3 stop dates.",
+      "A worked cohort query (metformin new users and their baseline HbA1c) runs on standard concepts alone."
+    ],
+    "image": "synthea-omop-etl.png",
+    "image_alt": "Share of rows mapped to standard OMOP concepts, by table",
+    "stack": [
+      "SQL",
+      "DuckDB",
+      "OMOP CDM v5.4",
+      "RxNorm",
+      "LOINC",
+      "Python",
+      "pytest",
+      "Docker"
+    ],
+    "engineering": "19 tests covering every mapping rule, a SNOMED licence guard and README-vs-results sync; SHA-256 pinned source data; Docker build."
+  },
+  {
     "slug": "faers-drug-safety-signals",
     "title": "Drug Safety Signal Detection in FDA FAERS",
     "area": "Pharmacovigilance",
