@@ -20,6 +20,7 @@ GITHUB = "https://github.com/NellyRo"
 EMAIL = "nellyrolandeke@gmail.com"
 LINKEDIN = ""          # add the full profile URL to show a LinkedIn button
 CV_FILE = ""           # e.g. "assets/Nelly-Eke-Okoroafo-CV.pdf" once the CV is ready
+PHOTO = "assets/img/nelly-eke-okoroafo.jpg"
 
 LEAD = ("I turn complex clinical, EHR and population health data into reproducible models, "
         "standardised pipelines and actionable evidence.")
@@ -92,6 +93,7 @@ def page(title: str, description: str, body: str, depth: int = 0, current: str =
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{SITE_URL}/{PHOTO}">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}assets/css/style.css">
 </head>
@@ -137,8 +139,13 @@ def index() -> str:
     body = f"""
 <div class="wrap">
 <section class="hero">
-  <h1>{e(NAME)}</h1>
-  <p class="title">{e(TITLE)}</p>
+  <div class="hero-head">
+    <img class="avatar" src="{PHOTO}" alt="Photo of {e(NAME)}" width="132" height="132">
+    <div>
+      <h1>{e(NAME)}</h1>
+      <p class="title">{e(TITLE)}</p>
+    </div>
+  </div>
   <p class="lead">{e(LEAD)}</p>
   <p class="detail">{e(DETAIL)}</p>
   <ul class="tags" aria-label="Roles">{roles}</ul>
@@ -164,6 +171,7 @@ def about() -> str:
     body = f"""
 <div class="wrap">
 <section class="about prose">
+  <img class="avatar avatar-lg" src="{PHOTO}" alt="Photo of {e(NAME)}" width="200" height="200">
   <h1>About me</h1>
   {paras}
   <h2>How I work</h2>
