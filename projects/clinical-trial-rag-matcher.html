@@ -27,14 +27,14 @@
   <div class="facts">
     <div class="fact"><h2>Question</h2><p>Can rule-based eligibility checks stop semantic search from recommending clinical trials a patient is excluded from?</p></div>
     <div class="fact"><h2>Data</h2><p>400 type 2 diabetes and heart-failure trials from the ClinicalTrials.gov API v2, and 30 hand-annotated patient-trial pairs.</p></div>
-    <div class="fact"><h2>Headline</h2><p><strong>30-40% → 10%</strong> excluded trials in the top 5 results</p></div>
+    <div class="fact"><h2>Headline</h2><p><strong>30–40% → 10%</strong> excluded trials in the top 5 results</p></div>
   </div>
   <figure><img src="../assets/img/clinical-trial-rag-matcher.png" alt="Dense versus hybrid retrieval performance"><figcaption>Dense versus hybrid retrieval performance</figcaption></figure>
   <div class="prose">
     <h2>Approach</h2>
     <ul><li>Embedded eligibility criteria with sentence-transformer models (MiniLM, S-PubMedBert) and retrieved trials with FAISS.</li><li>Added deterministic guardrails for age, sex, exclusion terms with negation handling and lab thresholds.</li><li>Recorded the exact criterion text behind every rejection, and attached the most relevant inclusion criteria to every recommended trial, so results are grounded and auditable.</li></ul>
     <h2>Results</h2>
-    <ul><li>Guardrails cut excluded trials in the top 5 from 30-40% to 10%.</li><li>Exclusion-Conflict Precision rose from 0.67 to 0.83-0.86, at the cost of 6 false rejections of eligible patients.</li></ul>
+    <ul><li>Guardrails cut excluded trials in the top 5 from 30–40% to 10%.</li><li>Exclusion-Conflict Precision rose from 0.67 to 0.83–0.86, at the cost of 6 false rejections of eligible patients.</li></ul>
     
     <h2>Tools</h2>
     <ul class="stack"><li>Python</li><li>ClinicalTrials.gov API</li><li>sentence-transformers</li><li>FAISS</li><li>pytest</li><li>Docker</li></ul>

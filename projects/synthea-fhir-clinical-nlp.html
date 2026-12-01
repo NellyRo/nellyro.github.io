@@ -34,7 +34,7 @@
     <h2>Approach</h2>
     <ul><li>Parsed FHIR R4 patient bundles and decoded the base64-encoded notes in DocumentReference resources.</li><li>Extracted entities with a biomedical named-entity recognition model and compared them with the structured record.</li><li>Trained TF-IDF and Bio_ClinicalBERT classifiers for five cardiometabolic phenotypes, masking diagnosis words so the models could not simply read the answer.</li><li>Validated with patient-grouped cross-validation so no patient appears in both training and test folds.</li></ul>
     <h2>Results</h2>
-    <ul><li>NER recovered 88.5% of prescribed medications, but only 48% of diagnoses and 26% of procedures.</li><li>With diagnoses masked, the classifier reached a macro AUROC of 0.88 (hypertension 0.96).</li></ul>
+    <ul><li>NER recovered 88.5% of prescribed medications, but only 48% of diagnoses and 26% of procedures.</li><li>With diagnoses masked, the TF-IDF classifier reached a macro AUROC of 0.88 (hypertension 0.96); Bio_ClinicalBERT reached 0.86.</li></ul>
     
     <h2>Tools</h2>
     <ul class="stack"><li>Python</li><li>HL7 FHIR R4</li><li>Transformers</li><li>Bio_ClinicalBERT</li><li>scikit-learn</li><li>pytest</li><li>Docker</li></ul>

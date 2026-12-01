@@ -26,7 +26,7 @@
   <p class="summary">Mapping child malaria and mortality risk across Nigeria&#x27;s 36 states and the FCT with a Bayesian spatial model and an interactive dashboard for prioritisation.</p>
   <div class="facts">
     <div class="fact"><h2>Question</h2><p>Which Nigerian states have high-certainty excess child malaria and mortality risk once survey noise is accounted for?</p></div>
-    <div class="fact"><h2>Data</h2><p>geoBoundaries state boundaries (36 states and the FCT) and DHS state indicators from the Nigeria DHS 2018 and 2025.</p></div>
+    <div class="fact"><h2>Data</h2><p>geoBoundaries state boundaries (36 states and the FCT) and DHS state indicators: child malaria prevalence and under-5 mortality from the Nigeria DHS 2018, with 2025 facility-delivery data as context.</p></div>
     <div class="fact"><h2>Headline</h2><p><strong>12 states</strong> with high-certainty excess malaria risk</p></div>
   </div>
   <figure><img src="../assets/img/nigeria-bayesian-spatial-epi.png" alt="Probability that each state&#x27;s risk exceeds the national rate, Nigeria DHS 2018 (red outline: at least 90%)"><figcaption>Probability that each state&#x27;s risk exceeds the national rate, Nigeria DHS 2018 (red outline: at least 90%)</figcaption></figure>
@@ -34,7 +34,7 @@
     <h2>Approach</h2>
     <ul><li>Measured spatial clustering with Moran&#x27;s I and local hotspots with LISA, using Queen contiguity.</li><li>Fitted a BYM2 Bayesian small-area model in PyMC to separate real geographic risk from survey noise.</li><li>Computed the posterior probability that each state exceeds the national rate.</li><li>Built an interactive Streamlit dashboard for policy and NGO prioritisation.</li></ul>
     <h2>Results</h2>
-    <ul><li>Strong spatial clustering (Moran&#x27;s I 0.40-0.76).</li><li>12 states for malaria and 8 for under-5 mortality exceed the national rate with at least 90% posterior probability; the model converged cleanly (R-hat ≤ 1.004, no divergences).</li></ul>
+    <ul><li>Strong spatial clustering (Moran&#x27;s I 0.40–0.76).</li><li>12 states for malaria and 8 for under-5 mortality exceed the national rate with at least 90% posterior probability; the model converged cleanly (R-hat ≤ 1.004, no divergences).</li></ul>
     
     <h2>Tools</h2>
     <ul class="stack"><li>Python</li><li>PyMC</li><li>GeoPandas</li><li>PySAL</li><li>Streamlit</li><li>Plotly</li><li>pytest</li><li>Docker</li></ul>

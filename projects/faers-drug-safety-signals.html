@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drug Safety Signal Detection in FDA FAERS | Nelly Eke Okoroafo</title>
-<meta name="description" content="Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.">
+<meta name="description" content="Four regulatory signal-detection methods applied to 2.9 million deduplicated FDA adverse-event cases, benchmarked against known drug reactions, with a GLP-1 case study.">
 <meta name="author" content="Nelly Eke Okoroafo">
 <meta property="og:title" content="Drug Safety Signal Detection in FDA FAERS | Nelly Eke Okoroafo">
-<meta property="og:description" content="Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.">
+<meta property="og:description" content="Four regulatory signal-detection methods applied to 2.9 million deduplicated FDA adverse-event cases, benchmarked against known drug reactions, with a GLP-1 case study.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/style.css">
@@ -23,7 +23,7 @@
 <article class="case">
   <a class="back" href="../index.html#work">&larr; All projects</a>
   <h1>Drug Safety Signal Detection in FDA FAERS</h1>
-  <p class="summary">Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.</p>
+  <p class="summary">Four regulatory signal-detection methods applied to 2.9 million deduplicated FDA adverse-event cases, benchmarked against known drug reactions, with a GLP-1 case study.</p>
   <div class="facts">
     <div class="fact"><h2>Question</h2><p>How well do standard pharmacovigilance methods find known adverse drug reactions in FDA&#x27;s spontaneous reports, and what do they show for GLP-1 receptor agonists?</p></div>
     <div class="fact"><h2>Data</h2><p>FDA Adverse Event Reporting System, eight quarters (2024 Q4 to 2026 Q3): 3,269,380 report versions, 2,881,294 cases after deduplication. Benchmark: the OMOP reference set (161 positive and 227 negative controls).</p></div>
@@ -34,7 +34,7 @@
     <h2>Approach</h2>
     <ul><li>In SQL (DuckDB): loaded the raw quarterly files with row-level reject tracking, kept the latest version of each case, removed deleted cases and normalised drug names to RxNorm ingredients.</li><li>In Python: computed PRR, ROR, the BCPNN information component and MGPS/EBGM, validating the EBGM implementation against the openEBGM R package.</li><li>Measured each method&#x27;s ability to separate known reactions from negative controls (AUC with bootstrap CIs, sensitivity and specificity at published thresholds).</li><li>Screened five GLP-1 receptor agonists against seven label and safety-review events.</li></ul>
     <h2>Results</h2>
-    <ul><li>The Bayesian lower bounds (IC025, EB05) performed best: AUC 0.74 (0.69-0.79) vs 0.70 for PRR.</li><li>Acute myocardial infarction was not detectable by any method (AUC about 0.5), a known limit of spontaneous reporting.</li><li>Strong GLP-1 signals for gastrointestinal events and NAION with semaglutide; no signal for suicidality, in line with FDA and EMA reviews.</li></ul>
+    <ul><li>The Bayesian lower bounds (IC025, EB05) performed best: AUC 0.74 (0.69–0.79) vs 0.70 for PRR.</li><li>Acute myocardial infarction was not detectable by any method (AUC about 0.5), a known limit of spontaneous reporting.</li><li>Strong GLP-1 signals for gastrointestinal events and NAION with semaglutide; no signal for suicidality, in line with FDA and EMA reviews.</li></ul>
     <figure><img src="../assets/img/faers-glp1.png" alt="Reporting odds ratios for GLP-1 receptor agonists across seven events" loading="lazy"><figcaption>Reporting odds ratios for GLP-1 receptor agonists across seven events</figcaption></figure>
     <h2>Tools</h2>
     <ul class="stack"><li>SQL</li><li>DuckDB</li><li>Python</li><li>RxNorm</li><li>MedDRA</li><li>R (openEBGM)</li><li>pytest</li><li>Docker</li></ul>

@@ -26,15 +26,15 @@
   <p class="summary">Comparing a classic public-health outbreak algorithm with machine-learning forecasters on real Nigerian cholera data.</p>
   <div class="facts">
     <div class="fact"><h2>Question</h2><p>Can statistical and machine-learning methods detect cholera outbreaks in Nigeria early without raising too many false alarms?</p></div>
-    <div class="fact"><h2>Data</h2><p>Weekly cholera cases in Nigeria 2012-2017 (HDX/OCHA, 313 weeks) and WHO Global Health Observatory annual indicators.</p></div>
+    <div class="fact"><h2>Data</h2><p>Weekly cholera cases in Nigeria 2012–2017 (HDX/OCHA, 313 weeks) and WHO Global Health Observatory annual indicators.</p></div>
     <div class="fact"><h2>Headline</h2><p><strong>66 vs 127</strong> weekly forecast error, ML vs seasonal baseline</p></div>
   </div>
   <figure><img src="../assets/img/nigeria-epidemic-surveillance-ml.png" alt="Weekly cholera cases with prospective thresholds and each method&#x27;s alerts, plus annual measles cases with an epidemic threshold"><figcaption>Weekly cholera cases with prospective thresholds and each method&#x27;s alerts, plus annual measles cases with an epidemic threshold</figcaption></figure>
   <div class="prose">
     <h2>Approach</h2>
-    <ul><li>Implemented the Farrington-flexible outbreak detection algorithm used by public-health agencies.</li><li>Built Ridge and gradient-boosting forecasters with negative-binomial prediction intervals.</li><li>Evaluated on a strict temporal split and with simulated outbreaks to measure false-alarm rates.</li></ul>
+    <ul><li>Implemented the Farrington-flexible outbreak detection algorithm used by public-health agencies.</li><li>Built Ridge and gradient-boosting forecasters with negative-binomial prediction intervals.</li><li>Evaluated on a strict temporal split (trained on 2012–2015, tested on 2016–2017), counting false alarms in a quiet year and testing whether each method detects simulated outbreaks.</li></ul>
     <h2>Results</h2>
-    <ul><li>Ridge halved the forecast error of a seasonal baseline (MAE 66 vs 127 cases per week).</li><li>The ML detectors caught all 3 test outbreaks but raised 14 false alarms in a quiet year; Farrington raised none but caught 2 of 3.</li></ul>
+    <ul><li>Ridge halved the forecast error of a seasonal baseline (MAE 66 vs 127 cases per week).</li><li>The ML detectors caught all 3 test outbreaks but raised false alarms in 14 of 52 weeks of a quiet year; Farrington raised none but caught only 2 of 3.</li></ul>
     
     <h2>Tools</h2>
     <ul class="stack"><li>Python</li><li>statsmodels</li><li>scikit-learn</li><li>WHO GHO API</li><li>pytest</li><li>Docker</li></ul>

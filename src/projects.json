@@ -16,7 +16,7 @@
     ],
     "results": [
       "NER recovered 88.5% of prescribed medications, but only 48% of diagnoses and 26% of procedures.",
-      "With diagnoses masked, the classifier reached a macro AUROC of 0.88 (hypertension 0.96)."
+      "With diagnoses masked, the TF-IDF classifier reached a macro AUROC of 0.88 (hypertension 0.96); Bio_ClinicalBERT reached 0.86."
     ],
     "image": "synthea-fhir-clinical-nlp.png",
     "image_alt": "Phenotype classification performance by condition",
@@ -47,7 +47,7 @@
       "Checked positivity and covariate balance (Love plot) and quantified robustness to unmeasured confounding with E-values."
     ],
     "results": [
-      "No detectable effect: risk difference +0.8 percentage points (95% CI -7.9 to +10.2), hazard ratio 1.26 (0.29-5.49).",
+      "No detectable effect: risk difference +0.8 percentage points (95% CI −7.9 to +10.2), hazard ratio 1.26 (0.29–5.49).",
       "With only 8 deaths this is a methods demonstration, ready to run on the full MIMIC-IV OMOP database, not clinical evidence."
     ],
     "image": "omop-target-trial-emulation.png",
@@ -66,7 +66,7 @@
     "slug": "faers-drug-safety-signals",
     "title": "Drug Safety Signal Detection in FDA FAERS",
     "area": "Pharmacovigilance",
-    "summary": "Four regulatory signal-detection methods built on 2.9 million FDA adverse-event reports, benchmarked against known drug reactions, with a GLP-1 case study.",
+    "summary": "Four regulatory signal-detection methods applied to 2.9 million deduplicated FDA adverse-event cases, benchmarked against known drug reactions, with a GLP-1 case study.",
     "headline_stat": "2.9M",
     "headline_label": "deduplicated FDA adverse-event cases",
     "question": "How well do standard pharmacovigilance methods find known adverse drug reactions in FDA's spontaneous reports, and what do they show for GLP-1 receptor agonists?",
@@ -78,7 +78,7 @@
       "Screened five GLP-1 receptor agonists against seven label and safety-review events."
     ],
     "results": [
-      "The Bayesian lower bounds (IC025, EB05) performed best: AUC 0.74 (0.69-0.79) vs 0.70 for PRR.",
+      "The Bayesian lower bounds (IC025, EB05) performed best: AUC 0.74 (0.69–0.79) vs 0.70 for PRR.",
       "Acute myocardial infarction was not detectable by any method (AUC about 0.5), a known limit of spontaneous reporting.",
       "Strong GLP-1 signals for gastrointestinal events and NAION with semaglutide; no signal for suicidality, in line with FDA and EMA reviews."
     ],
@@ -113,8 +113,8 @@
       "Reported discrimination with bootstrap confidence intervals and checked calibration."
     ],
     "results": [
-      "Prolonged ICU stay: logistic regression AUROC 0.67 (95% CI 0.57-0.80).",
-      "In-hospital death, with only 7 events, showed no reliable discrimination (AUROC 0.58, CI 0.26-0.80), reported openly as underpowered."
+      "Prolonged ICU stay: logistic regression AUROC 0.67 (95% CI 0.57–0.80).",
+      "In-hospital death, with only 7 events, showed no reliable discrimination (AUROC 0.58, CI 0.26–0.80), reported openly as underpowered."
     ],
     "image": "clinical-ehr-risk-model.png",
     "image_alt": "ROC and precision-recall curves for both outcomes",
@@ -133,7 +133,7 @@
     "title": "Clinical Trial Matching with Eligibility Guardrails",
     "area": "Clinical AI & Retrieval",
     "summary": "Matching patients to real ClinicalTrials.gov trials with semantic search, plus rule-based guardrails that stop recommendations a patient is excluded from.",
-    "headline_stat": "30-40% → 10%",
+    "headline_stat": "30–40% → 10%",
     "headline_label": "excluded trials in the top 5 results",
     "question": "Can rule-based eligibility checks stop semantic search from recommending clinical trials a patient is excluded from?",
     "data": "400 type 2 diabetes and heart-failure trials from the ClinicalTrials.gov API v2, and 30 hand-annotated patient-trial pairs.",
@@ -143,8 +143,8 @@
       "Recorded the exact criterion text behind every rejection, and attached the most relevant inclusion criteria to every recommended trial, so results are grounded and auditable."
     ],
     "results": [
-      "Guardrails cut excluded trials in the top 5 from 30-40% to 10%.",
-      "Exclusion-Conflict Precision rose from 0.67 to 0.83-0.86, at the cost of 6 false rejections of eligible patients."
+      "Guardrails cut excluded trials in the top 5 from 30–40% to 10%.",
+      "Exclusion-Conflict Precision rose from 0.67 to 0.83–0.86, at the cost of 6 false rejections of eligible patients."
     ],
     "image": "clinical-trial-rag-matcher.png",
     "image_alt": "Dense versus hybrid retrieval performance",
@@ -166,7 +166,7 @@
     "headline_stat": "1.66",
     "headline_label": "adjusted hazard ratio for death with diagnosed diabetes",
     "question": "Are undiagnosed diabetes, diagnosed diabetes and prediabetes associated with all-cause and cardiovascular mortality in US adults?",
-    "data": "NHANES 1999-2018 (10 cycles) linked to the National Death Index through 2019: 43,998 adults aged 20-79, 5,140 deaths, 428,000 person-years.",
+    "data": "NHANES 1999–2018 (10 cycles) linked to the National Death Index through 2019: 43,998 adults aged 20–79, 5,140 deaths, 428,000 person-years.",
     "approach": [
       "In SQL (DuckDB): parsed the fixed-width death records, harmonised ten survey cycles and applied every eligibility rule with a recorded participant flow.",
       "In R: fitted survey-weighted Cox models using NHANES's complex design, with the cohort analysed as a domain so standard errors stay correct.",
@@ -174,8 +174,8 @@
       "Checked the main result in four sensitivity analyses, including age as the time scale."
     ],
     "results": [
-      "Diagnosed diabetes: fully adjusted all-cause hazard ratio 1.66 (1.51-1.84), stable across every sensitivity analysis.",
-      "Prediabetes: no independent excess risk once age and other risk factors are accounted for (HR 1.00, 0.90-1.11)."
+      "Diagnosed diabetes: fully adjusted all-cause hazard ratio 1.66 (1.51–1.84), stable across every sensitivity analysis.",
+      "Prediabetes: no independent excess risk once age and other risk factors are accounted for (HR 1.00, 0.90–1.11)."
     ],
     "image": "nhanes-diabetes-mortality-survival.png",
     "image_alt": "Survey-weighted hazard ratios by glycaemic status",
@@ -200,7 +200,7 @@
     "headline_stat": "12 states",
     "headline_label": "with high-certainty excess malaria risk",
     "question": "Which Nigerian states have high-certainty excess child malaria and mortality risk once survey noise is accounted for?",
-    "data": "geoBoundaries state boundaries (36 states and the FCT) and DHS state indicators from the Nigeria DHS 2018 and 2025.",
+    "data": "geoBoundaries state boundaries (36 states and the FCT) and DHS state indicators: child malaria prevalence and under-5 mortality from the Nigeria DHS 2018, with 2025 facility-delivery data as context.",
     "approach": [
       "Measured spatial clustering with Moran's I and local hotspots with LISA, using Queen contiguity.",
       "Fitted a BYM2 Bayesian small-area model in PyMC to separate real geographic risk from survey noise.",
@@ -208,7 +208,7 @@
       "Built an interactive Streamlit dashboard for policy and NGO prioritisation."
     ],
     "results": [
-      "Strong spatial clustering (Moran's I 0.40-0.76).",
+      "Strong spatial clustering (Moran's I 0.40–0.76).",
       "12 states for malaria and 8 for under-5 mortality exceed the national rate with at least 90% posterior probability; the model converged cleanly (R-hat ≤ 1.004, no divergences)."
     ],
     "image": "nigeria-bayesian-spatial-epi.png",
@@ -233,15 +233,15 @@
     "headline_stat": "66 vs 127",
     "headline_label": "weekly forecast error, ML vs seasonal baseline",
     "question": "Can statistical and machine-learning methods detect cholera outbreaks in Nigeria early without raising too many false alarms?",
-    "data": "Weekly cholera cases in Nigeria 2012-2017 (HDX/OCHA, 313 weeks) and WHO Global Health Observatory annual indicators.",
+    "data": "Weekly cholera cases in Nigeria 2012–2017 (HDX/OCHA, 313 weeks) and WHO Global Health Observatory annual indicators.",
     "approach": [
       "Implemented the Farrington-flexible outbreak detection algorithm used by public-health agencies.",
       "Built Ridge and gradient-boosting forecasters with negative-binomial prediction intervals.",
-      "Evaluated on a strict temporal split and with simulated outbreaks to measure false-alarm rates."
+      "Evaluated on a strict temporal split (trained on 2012–2015, tested on 2016–2017), counting false alarms in a quiet year and testing whether each method detects simulated outbreaks."
     ],
     "results": [
       "Ridge halved the forecast error of a seasonal baseline (MAE 66 vs 127 cases per week).",
-      "The ML detectors caught all 3 test outbreaks but raised 14 false alarms in a quiet year; Farrington raised none but caught 2 of 3."
+      "The ML detectors caught all 3 test outbreaks but raised false alarms in 14 of 52 weeks of a quiet year; Farrington raised none but caught only 2 of 3."
     ],
     "image": "nigeria-epidemic-surveillance-ml.png",
     "image_alt": "Weekly cholera cases with prospective thresholds and each method's alerts, plus annual measles cases with an epidemic threshold",
